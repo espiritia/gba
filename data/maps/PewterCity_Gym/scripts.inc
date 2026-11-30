@@ -60,8 +60,14 @@ PewterCity_Gym_EventScript_NoRoomForTM39::
 	end
 
 PewterCity_Gym_EventScript_Liam::
-	trainerbattle_single TRAINER_CAMPER_LIAM, PewterCity_Gym_Text_LiamIntro, PewterCity_Gym_Text_LiamDefeat
+	trainerbattle_single TRAINER_CAMPER_LIAM, PewterCity_Gym_Text_LiamIntro, PewterCity_Gym_Text_LiamDefeat, PewterCity_Gym_EventScript_LiamDefeated
 	msgbox PewterCity_Gym_Text_LiamPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+@ Nada más ganar el combate, Liam suelta su diálogo sin tener que volver a hablarle
+PewterCity_Gym_EventScript_LiamDefeated::
+	msgbox PewterCity_Gym_Text_LiamPostBattle
+	release
 	end
 
 PewterCity_Gym_EventScript_LiamIntercepts::

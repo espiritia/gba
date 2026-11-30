@@ -89,9 +89,7 @@ static const u32 sGfx_p2_03[] = INCBIN_U32("graphics/cinematic/p2_03.8bpp.lz");
 static const u16 sPal_p2_03[] = INCBIN_U16("graphics/cinematic/p2_03.gbapal");
 static const u32 sGfx_p2_04[] = INCBIN_U32("graphics/cinematic/p2_04.8bpp.lz");
 static const u16 sPal_p2_04[] = INCBIN_U16("graphics/cinematic/p2_04.gbapal");
-static const u32 sGfx_p2_05[] = INCBIN_U32("graphics/cinematic/p2_05.8bpp.lz");
-static const u16 sPal_p2_05[] = INCBIN_U16("graphics/cinematic/p2_05.gbapal");
-// p2_06 ya no se usa (la parte 2 tiene 5 escenas); su PNG sigue en graphics/cinematic/
+// p2_05 y p2_06 ya no se usan (la parte 2 tiene 4 escenas); sus PNG siguen en graphics/cinematic/
 
 // ---------------------------------------------------------------------------
 // Gengar atacando (gráficos de la intro original de FireRed, ver intro.c)
@@ -223,11 +221,8 @@ static const u8 sText_P2_02b[] = _("Los POKéMONs son una antigua y\npoderosa te
 static const u8 sText_P2_03a[] = _("Los descendientes de aquellos\nque sobrevivieron a la gran guerra");
 static const u8 sText_P2_03b[] = _("recuperaron los vestigios de\naquella tecnología perdida…");
 static const u8 sText_P2_04a[] = _("y con ella reconstruyeron\nun nuevo y feliz mundo POKéMON…");
-static const u8 sText_P2_04b[] = _("en el que nos manipulan y\nocultan la verdadera historia POKéMON…");
+static const u8 sText_P2_04b[] = _("un feliz mundo POKéMON en el que\nnos manipulan y ocultan la verdad…");
 
-static const u8 sText_P2_05a[] = _("Eso es lo que piensan muchos, pero yo… \nno creo en tonterías de PikaFlautas…");
-static const u8 sText_P2_05b[] = _("Mi objetivo es ser el mejor entrenador\n…y llegar hasta lo más alto");
-static const u8 sText_P2_05c[] = _("Hoy comienza mi nueva vida como entrenador\ndeseame suerte, ¡querido diario!");
 // static const u8 sText_P2_05d[] = _("¡PERO QUÉ MEJOR ENTRENADOR NI CARAMELORAROS!\nsi no sales de tu cuarto, todo el día leyendo pokebook y viendo pokenime");
 // static const u8 sText_P2_05d[] = _("Ven ya a desayunar y \nvete a buscar un trabajo pokegorron");
 
@@ -235,15 +230,13 @@ static const u8 *const sTexts_P2_01[] = { sText_P2_01a, sText_P2_01b, NULL };
 static const u8 *const sTexts_P2_02[] = { sText_P2_02a, sText_P2_02b, NULL };
 static const u8 *const sTexts_P2_03[] = { sText_P2_03a, sText_P2_03b, NULL };
 static const u8 *const sTexts_P2_04[] = { sText_P2_04a, sText_P2_04b, NULL };
-static const u8 *const sTexts_P2_05[] = { sText_P2_05a, sText_P2_05b, sText_P2_05c, NULL };
 
 static const struct CinematicScene sNewGameScenes[] =
 {
     { IMG(p2_01), .texts = sTexts_P2_01, .fadeDelay = 3 },
     { IMG(p2_02), .texts = sTexts_P2_02, .fadeDelay = 2 },
     { IMG(p2_03), .texts = sTexts_P2_03, .fadeDelay = 2 },
-    { IMG(p2_04), .texts = sTexts_P2_04, .fadeDelay = 2 },
-    { IMG(p2_05), .texts = sTexts_P2_05, .fadeDelay = 4 },
+    { IMG(p2_04), .texts = sTexts_P2_04, .fadeDelay = 4 },
 };
 
 static const u8 sText_PressStart[] = _("PULSA START");

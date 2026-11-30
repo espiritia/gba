@@ -666,9 +666,9 @@ void StartNewGameScene(void)
     gSaveBlock1Ptr->rivalName[0] = EOS;
 
     // El discurso de Oak está deshabilitado: ya no se pregunta ni el género
-    // ni el nombre, así que se fijan aquí (chico, Liam).
+    // ni el nombre, así que se fijan aquí (chico, Papaya).
     {
-        static const u8 sPlayerName[] = _("Liam");
+        static const u8 sPlayerName[] = _("Papaya");
         u8 i;
 
         gSaveBlock2Ptr->playerGender = MALE;

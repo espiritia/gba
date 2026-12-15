@@ -19,6 +19,15 @@ MtMoonEXTERIOR_PARTE_FINAL_EventScript_ExitToCave::
 	releaseall
 	end
 
+@ Paso (27,21), detrás del tercer minero: lleva al final de MT. MOON B1F, junto a la
+@ escalera (45,4) que sube a la salida de la RUTA 4 (32,5)
+MtMoonEXTERIOR_PARTE_FINAL_EventScript_ExitToMtMoonB1F::
+	lockall
+	warp MAP_MT_MOON_B1F, 44, 4
+	waitstate
+	releaseall
+	end
+
 @ ---------------------------------------------------------------
 @ Tercer hermano minero: minijuego ROMPEPIEDRAS
 @ ---------------------------------------------------------------

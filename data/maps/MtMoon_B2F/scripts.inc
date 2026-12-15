@@ -2,9 +2,28 @@ MtMoon_B2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MtMoon_B2F_OnTransition
 	.byte 0
 
+@ Los fósiles, MIGUEL y los reclutas del TEAM ROCKET dependen de
+@ FLAG_MT_MOON_B2F_FOSSIL_EVENT: sin activar están ocultos (ahora se llega a esta planta
+@ desde el final, MT. MOON exterior -> B1F, y no debe haber ni elección de fósil ni
+@ combates). Para volver a mostrarlos basta con "setflag FLAG_MT_MOON_B2F_FOSSIL_EVENT"
+@ desde cualquier script; con ella activa todo funciona como en el juego original.
+@ En map.json MIGUEL usa FLAG_TEMP_1 y los reclutas FLAG_TEMP_2, que se fijan aquí.
 MtMoon_B2F_OnTransition::
+	goto_if_unset FLAG_MT_MOON_B2F_FOSSIL_EVENT, MtMoon_B2F_EventScript_HideFossilEvent
 	call_if_unset FLAG_GOT_FOSSIL_FROM_MT_MOON, MtMoon_B2F_EventScript_ShowFossils
+	call_if_set FLAG_HIDE_MISC_KANTO_ROCKETS, MtMoon_B2F_EventScript_HideRockets
 	end
+
+MtMoon_B2F_EventScript_HideFossilEvent::
+	setflag FLAG_HIDE_DOME_FOSSIL
+	setflag FLAG_HIDE_HELIX_FOSSIL
+	setflag FLAG_TEMP_1
+	setflag FLAG_TEMP_2
+	end
+
+MtMoon_B2F_EventScript_HideRockets::
+	setflag FLAG_TEMP_2
+	return
 
 MtMoon_B2F_EventScript_ShowFossils::
 	clearflag FLAG_HIDE_DOME_FOSSIL
@@ -12,11 +31,15 @@ MtMoon_B2F_EventScript_ShowFossils::
 	return
 
 MtMoon_B2F_EventScript_MiguelTrigger::
+	goto_if_unset FLAG_MT_MOON_B2F_FOSSIL_EVENT, MtMoon_B2F_EventScript_MiguelTriggerDisabled
 	lockall
 	applymovement LOCALID_MIGUEL, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	call MtMoon_B2F_EventScript_BattleMiguel
 	releaseall
+	end
+
+MtMoon_B2F_EventScript_MiguelTriggerDisabled::
 	end
 
 MtMoon_B2F_EventScript_Miguel::

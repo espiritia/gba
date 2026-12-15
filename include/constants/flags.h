@@ -553,7 +553,7 @@
 #define FLAG_HIDE_SECRET_GYM_BROCK 0x214 // Brock se ha ido de la parte secreta por el ascensor
 #define FLAG_MT_MOON_MINER_PAID   0x215 // Pagados los 15000 al minero del atajo de MT. MOON 1F
 #define FLAG_MT_MOON_MINER3_BEATEN 0x216
-#define FLAG_0x217               0x217
+#define FLAG_MT_MOON_B2F_FOSSIL_EVENT 0x217 // Activa: en MT. MOON B2F aparecen los fósiles, MIGUEL y los reclutas ROCKET (sin activar, ocultos)
 #define FLAG_0x218               0x218
 #define FLAG_0x219               0x219
 #define FLAG_0x21A               0x21A
